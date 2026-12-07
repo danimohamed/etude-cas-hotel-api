@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ma.emsi.hotel.proto";
+option java_outer_classname = "ReservationProto";
+
+package hotel;
+
+service ReservationService {
+  rpc GetReservation (ReservationRequest) returns (ReservationReply);
+  rpc ListReservations (Empty) returns (ReservationList);
+  rpc CreateReservation (CreateReservationRequest) returns (ReservationReply);
+}
+
+message Empty {}
+
+message ReservationRequest {
+  int64 id = 1;
+}
+
+message CreateReservationRequest {
+  string clientNom = 1;
+  string chambre = 2;
+  string dateArrivee = 3;
+  string dateDepart = 4;
+  int32 personnes = 5;
+}
+
+message ReservationReply {
+  int64 id = 1;
+  string clientNom = 2;
+  string chambre = 3;
+  string dateArrivee = 4;
+  string dateDepart = 5;
+  int32 personnes = 6;
+}
+
+message ReservationList {
+  repeated ReservationReply reservations = 1;
+}
